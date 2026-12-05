@@ -9,6 +9,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { Contents } from "@/components/site/Contents";
 import { FloatingDownload } from "@/components/site/FloatingDownload";
 import { DraftBanner } from "@/components/site/DraftBanner";
+import { DesignSwitcher } from "@/components/site/DesignSwitcher";
 import { PersonalSection } from "@/components/sections/PersonalSection";
 import { FamilySection } from "@/components/sections/FamilySection";
 import { EducationSection } from "@/components/sections/EducationSection";
@@ -73,6 +74,7 @@ export default function BiodataPage() {
       </main>
       <FloatingDownload pdfFileName={siteConfig.pdfFileName} closingId="contact" />
       {view.draft && view.pendingCount > 0 && <DraftBanner />}
+      {view.draft && <DesignSwitcher />}
     </MotionProvider>
   );
 }
