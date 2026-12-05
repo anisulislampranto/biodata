@@ -75,10 +75,8 @@ describe("published view of the real biodata", () => {
     expect(mixed.content.family.siblingsHeading.en).toBe("Brothers & Sisters");
   });
 
-  it("shows the letter, and hides it when there is no body", () => {
-    expect(view.sections.map((s) => s.id)).toContain("letter");
-    const none = buildBiodataView({ ...biodata, letter: undefined }, { draft: false });
-    expect(none.sections.map((s) => s.id)).not.toContain("letter");
+  it("keeps the letter out while its section is turned off", () => {
+    expect(view.sections.map((s) => s.id)).not.toContain("letter");
   });
 
   it("shows relative groups and drops empty ones", () => {
@@ -120,6 +118,13 @@ describe("published view of the real biodata", () => {
 describe("draft view of the real biodata", () => {
   const view = buildBiodataView(biodata, { draft: true });
 
+  it("counts only placeholders in visible sections", () => {
+    // Partner Preferences is all placeholders but turned off, so nothing counts.
+    expect(view.pendingCount).toBe(0);
+    const withGap = { ...biodata, family: { ...biodata.family, summary: pending("Family summary") } };
+    expect(buildBiodataView(withGap, { draft: true }).pendingCount).toBe(1);
+  });
+
   it("shows every section, with pending slots marked", () => {
     expect(view.sections.map((s) => s.id)).toEqual(SECTIONS.map((s) => s.id));
     const withGap = { ...biodata, family: { ...biodata.family, summary: pending("Family summary") } };
@@ -137,7 +142,6 @@ describe("fully populated biodata", () => {
       "education",
       "profession",
       "lifestyle",
-      "letter",
       "contact",
     ]);
   });

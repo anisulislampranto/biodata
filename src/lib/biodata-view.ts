@@ -119,6 +119,8 @@ export interface BiodataView {
   readonly identity: Biodata["identity"];
   readonly portrait: Biodata["portrait"];
   readonly sections: readonly VisibleSection[];
+  /** Placeholders still showing in visible sections (always 0 when published). */
+  readonly pendingCount: number;
   readonly content: SectionContent;
   /** Facts for the hero and the PDF cover: only provided values. */
   readonly keyFacts: readonly { label: string; value: string }[];
@@ -286,7 +288,16 @@ export function buildBiodataView(data: Biodata, { draft }: { draft: boolean }): 
     identity: data.identity,
     portrait: data.portrait,
     sections,
+    pendingCount: sections.reduce((n, s) => n + countPending(content[s.id]), 0),
     content,
     keyFacts,
   };
+}
+
+/** Counts pending markers anywhere inside a value. */
+function countPending(value: unknown): number {
+  if (isPending(value)) return 1;
+  if (Array.isArray(value)) return value.reduce((n: number, v) => n + countPending(v), 0);
+  if (value && typeof value === "object") return Object.values(value).reduce((n: number, v) => n + countPending(v), 0);
+  return 0;
 }
