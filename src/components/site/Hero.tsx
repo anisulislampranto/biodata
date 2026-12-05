@@ -4,9 +4,13 @@ import { m, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import type { BiodataView } from "@/lib/biodata-view";
 import { KanthaRule } from "@/components/shared/KanthaRule";
+import { NAME_IN_SCRIPTS } from "@/data/name-in-scripts";
 import { DownloadButton } from "./DownloadButton";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+/** Bands of the name in the hero's background. */
+const WEAVE_ROWS = 6;
 
 interface HeroProps {
   identity: BiodataView["identity"];
@@ -45,18 +49,49 @@ export function Hero({ identity, keyFacts, firstSectionId, pdfFileName }: HeroPr
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const glyphY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 160]);
+  // Alternate rows of the background pattern drift opposite ways on scroll.
+  const drift = reduce ? 0 : 160;
+  const driftLeft = useTransform(scrollYProgress, [0, 1], [0, -drift]);
+  const driftRight = useTransform(scrollYProgress, [0, 1], [0, drift]);
   const [first, ...rest] = identity.name.en.split(" ");
 
   return (
     <section ref={ref} id="top" aria-label="Introduction" className="relative isolate overflow-hidden">
-      {/* Oversized Bangla initial, barely there, drifting slower than the page. */}
+      {/* The name in the world's scripts, in a few wide, quiet bands that slide slowly against
+          each other. The centre and top are masked clear so the type in front
+          and the header stay clean. */}
       <m.div
         aria-hidden
-        style={{ y: glyphY }}
-        className="pointer-events-none absolute top-[8vh] left-1/2 -z-10 -translate-x-1/2 font-bangla text-[110vw] leading-none text-ink/[0.02] select-none lg:text-[52vw]"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 2.4, delay: 0.3, ease: EASE }}
+        className="hero-weave pointer-events-none absolute inset-0 -z-10 flex flex-col justify-evenly overflow-hidden font-display whitespace-nowrap text-ink/[0.045] select-none"
       >
-        {identity.monogram}
+        {Array.from({ length: WEAVE_ROWS }, (_, i) => {
+          // Each band starts at a different point in the list, so the same
+          // script never lines up in a column.
+          const shift = (i * 5) % NAME_IN_SCRIPTS.length;
+          const order = [...NAME_IN_SCRIPTS.slice(shift), ...NAME_IN_SCRIPTS.slice(0, shift)];
+          const run = order.map((n) => (
+            <span key={n.lang} lang={n.lang} className="pr-[1.1em]">
+              {n.text}
+            </span>
+          ));
+          return (
+            <m.div key={i} style={{ x: i % 2 === 0 ? driftLeft : driftRight }}>
+              <div
+                className="hero-weave-track inline-flex text-[13vw] leading-[1.15] lg:text-[5.75vw]"
+                style={{
+                  animationDuration: `${520 + i * 70}s`,
+                  animationDirection: i % 2 === 0 ? "normal" : "reverse",
+                }}
+              >
+                <span className="inline-flex">{run}</span>
+                <span className="inline-flex">{run}</span>
+              </div>
+            </m.div>
+          );
+        })}
       </m.div>
 
       <div className="mx-auto flex min-h-[100svh] max-w-[88rem] flex-col px-5 pt-24 pb-14 sm:px-8 sm:pt-28 lg:px-12 lg:pt-28 lg:pb-12">
