@@ -57,7 +57,7 @@ export function SiteHeader({ name, monogram, sections, pdfFileName }: SiteHeader
       >
         <div className="mx-auto flex h-16 max-w-[88rem] items-center justify-between gap-6 px-5 sm:px-8 lg:h-[4.5rem] lg:px-12">
           <a href="#top" className="flex items-center gap-3 text-ink" aria-label={`${name}: back to top`}>
-            <Monogram letter={monogram} size={34} accent="var(--color-bronze)" />
+            <Monogram letter={monogram} size={34} accent="var(--color-bronze)" switchable />
             <span className="font-display text-[1.25rem] leading-none tracking-[0.01em]">{name}</span>
           </a>
 
@@ -189,7 +189,13 @@ function MobileMenu({
     >
       <div className="flex h-16 shrink-0 items-center justify-between px-5 sm:px-8">
         <span className="flex items-center gap-3">
-          <Monogram letter={monogram} size={34} accent="var(--color-champagne)" />
+          <Monogram
+            letter={monogram}
+            size={34}
+            accent="var(--color-champagne)"
+            solidInk="var(--color-forest)"
+            switchable
+          />
           <span className="font-display text-[1.25rem] leading-none">{name}</span>
         </span>
         <button type="button" onClick={onClose} className="eyebrow flex h-11 items-center gap-2.5 px-1 text-champagne">

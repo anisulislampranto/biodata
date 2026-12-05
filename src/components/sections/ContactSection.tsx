@@ -173,7 +173,14 @@ export function ContactSection({
         <Reveal className="mt-24 sm:mt-32">
           <KanthaRule className="text-champagne/50" />
           <div className="mt-10 flex flex-col items-center text-center">
-            <Monogram letter={identity.monogram} size={64} color="var(--color-paper)" accent="var(--color-champagne)" />
+            <Monogram
+              letter={identity.monogram}
+              size={64}
+              color="var(--color-paper)"
+              accent="var(--color-champagne)"
+              solidInk="var(--color-forest)"
+              switchable
+            />
             <p className="mt-6 font-display text-[1.625rem] text-paper/90 italic sm:text-[1.875rem]">
               {content.signOff}
             </p>
