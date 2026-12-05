@@ -23,7 +23,7 @@ export function PersonalSection({
       aside={
         <Reveal>
           {/* The portrait: an arch with an offset hairline frame. */}
-          <figure className="relative w-[min(72vw,19rem)] lg:w-full lg:max-w-[19rem]">
+          <figure className="relative mx-auto w-[min(72vw,19rem)] -translate-x-1.5 lg:mx-0 lg:w-full lg:max-w-[19rem] lg:translate-x-0">
             <div
               aria-hidden
               className="absolute inset-0 translate-x-3 translate-y-3 rounded-t-full border border-bronze/55"
