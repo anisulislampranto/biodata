@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — "Folio" identity.
+ * Warm paper, deep ink, forest green as the voice of the family,
+ * bronze as a quiet ceremonial accent.
+ */
+@theme {
+  --color-paper: #f4efe5;
+  --color-paper-raised: #faf7f0;
+  --color-paper-deep: #ebe4d6;
+  --color-ink: #1c1b18;
+  --color-ink-soft: #46433c;
+  --color-ink-muted: #6e685c;
+  --color-forest: #26332a;
+  --color-forest-soft: #3b4a3d;
+  --color-olive: #626b4c;
+  --color-bronze: #9a7646;
+  --color-bronze-soft: #b89a6c;
+  --color-champagne: #ddcba7;
+  --color-line: rgb(28 27 24 / 0.14);
+  --color-line-strong: rgb(28 27 24 / 0.28);
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-bangla: var(--font-tiro-bangla), var(--font-noto-bengali), serif;
+  --font-bangla-text: var(--font-noto-bengali), var(--font-tiro-bangla), serif;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "kern", "liga";
+  }
+
+  ::selection {
+    background: var(--color-champagne);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--color-bronze);
+    outline-offset: 3px;
+  }
+
+  /* Cormorant's old-style "1" reads as "I"; data values use lining figures. */
+  .figures {
+    font-variant-numeric: lining-nums;
+  }
+
+  [lang="bn"] {
+    font-family: var(--font-bangla);
+    font-feature-settings: normal;
+    line-height: 1.6;
+  }
+}
+
+@layer components {
+  /* Small spaced capitals used for labels and running heads. */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  /* Hairline with a bronze centre point, used between blocks. */
+  .rule-ornament {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-bronze);
+  }
+  .rule-ornament::before,
+  .rule-ornament::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: currentColor;
+    opacity: 0.45;
+  }
+
+  /* Very fine paper grain. Pure CSS so it costs nothing to load. */
+  .paper-grain {
+    background-image:
+      radial-gradient(rgb(28 27 24 / 0.035) 1px, transparent 1px),
+      radial-gradient(rgb(28 27 24 / 0.025) 1px, transparent 1px);
+    background-size:
+      3px 3px,
+      7px 7px;
+    background-position:
+      0 0,
+      1px 2px;
+  }
+
+  /* Dotted leader between a label and its value, as on a printed form. */
+  .leader {
+    background-image: radial-gradient(circle, var(--color-line-strong) 0.6px, transparent 0.8px);
+    background-size: 5px 3px;
+    background-repeat: repeat-x;
+    background-position: 0 70%;
+  }
+}
+
+@keyframes scrollcue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
