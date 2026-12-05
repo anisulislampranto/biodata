@@ -85,13 +85,13 @@ export const biodata: Biodata = {
         relation: { en: "Elder brother", bn: "বড় ভাই" },
         name: "Mazharul Islam",
         occupation: "Expatriate, working in Saudi Arabia",
-        note: "Married, with two children: Musfirah (4½ years) and Ahiya (9 months)",
+        note: "Married, with two children: Musfirah (4 years 8 months) and Ahiya (8 months)",
       },
       {
         relation: { en: "Middle brother", bn: "মেজো ভাই" },
         name: "Rezaul Islam",
         occupation: "Marine Engineer",
-        note: "Married, with two children: Nusaiba Islam (4½ years) and Mus'ab Ibne Rezaul (10 months)",
+        note: "Married, with two children: Nusaiba Islam (5 years) and Mus'ab Ibne Rezaul (8 months)",
       },
     ],
     // Other relatives, each group shown with its own heading.
