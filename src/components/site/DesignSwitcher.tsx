@@ -2,12 +2,11 @@
 
 import { Palette, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { MONOGRAM_STYLES, type MonogramStyle } from "@/components/shared/Monogram";
 
 /*
  * Design exploration, shown on the local preview only (never published).
- * Switches the whole page's theme and the monogram frame by setting
- * data-theme / data-mono on <html>; the choice is remembered in this browser.
+ * Switches the whole page's theme by setting data-theme on <html>; the
+ * choice is remembered in this browser.
  */
 
 const THEMES = [
@@ -18,51 +17,36 @@ const THEMES = [
 ] as const;
 type ThemeId = (typeof THEMES)[number]["id"];
 
-const MONO_NAMES: Record<MonogramStyle, string> = {
-  ring: "Ring",
-  arch: "Arch",
-  seal: "Seal",
-  kantha: "Kantha",
-  solid: "Solid",
-};
-
 const KEY = "biodata-design";
 
-function apply(theme: ThemeId, mono: MonogramStyle) {
+function apply(theme: ThemeId) {
   const html = document.documentElement;
   if (theme === "folio") delete html.dataset.theme;
   else html.dataset.theme = theme;
-  html.dataset.mono = mono;
 }
 
-function readSaved(): { theme: ThemeId; mono: MonogramStyle } {
-  const fallback = { theme: "folio" as ThemeId, mono: "ring" as MonogramStyle };
-  if (typeof window === "undefined") return fallback;
+function readSaved(): ThemeId {
+  if (typeof window === "undefined") return "folio";
   try {
-    const saved = JSON.parse(localStorage.getItem(KEY) ?? "{}") as { theme?: ThemeId; mono?: MonogramStyle };
-    return {
-      theme: THEMES.some((x) => x.id === saved.theme) ? saved.theme! : fallback.theme,
-      mono: MONOGRAM_STYLES.includes(saved.mono as MonogramStyle) ? saved.mono! : fallback.mono,
-    };
+    const saved = JSON.parse(localStorage.getItem(KEY) ?? "{}") as { theme?: ThemeId };
+    return THEMES.some((x) => x.id === saved.theme) ? saved.theme! : "folio";
   } catch {
-    return fallback; // a corrupt saved value
+    return "folio"; // a corrupt saved value
   }
 }
 
 export function DesignSwitcher() {
   const [open, setOpen] = useState(false);
   // The panel starts closed, so server and client render the same markup.
-  const [theme, setTheme] = useState<ThemeId>(() => readSaved().theme);
-  const [mono, setMono] = useState<MonogramStyle>(() => readSaved().mono);
+  const [theme, setTheme] = useState<ThemeId>(readSaved);
 
   // Re-apply the remembered choice to <html> after load.
-  useEffect(() => apply(theme, mono), []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => apply(theme), []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const choose = (t: ThemeId, m: MonogramStyle) => {
+  const choose = (t: ThemeId) => {
     setTheme(t);
-    setMono(m);
-    apply(t, m);
-    localStorage.setItem(KEY, JSON.stringify({ theme: t, mono: m }));
+    apply(t);
+    localStorage.setItem(KEY, JSON.stringify({ theme: t }));
   };
 
   return (
@@ -87,7 +71,7 @@ export function DesignSwitcher() {
               <button
                 key={t.id}
                 type="button"
-                onClick={() => choose(t.id, mono)}
+                onClick={() => choose(t.id)}
                 aria-pressed={theme === t.id}
                 className={`rounded-md border p-2 text-left transition-colors ${theme === t.id ? "border-black bg-black/[0.03]" : "border-black/10 hover:border-black/40"}`}
               >
@@ -98,21 +82,6 @@ export function DesignSwitcher() {
                 </span>
                 <span className="block font-medium">{t.name}</span>
                 <span className="block text-[11px] leading-snug text-black/55">{t.note}</span>
-              </button>
-            ))}
-          </div>
-
-          <p className="mt-4 mb-2 text-[11px] text-black/55">আ monogram</p>
-          <div className="flex flex-wrap gap-1.5">
-            {MONOGRAM_STYLES.map((m) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => choose(theme, m)}
-                aria-pressed={mono === m}
-                className={`rounded-full border px-3 py-1 transition-colors ${mono === m ? "border-black bg-black text-white" : "border-black/15 hover:border-black/50"}`}
-              >
-                {MONO_NAMES[m]}
               </button>
             ))}
           </div>

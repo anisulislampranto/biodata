@@ -32,12 +32,11 @@ describe.skipIf(!BASE)("website", () => {
     return { page, errors };
   }
 
-  it("presents itself as a marriage biodata, in English and Bangla", async () => {
+  it("presents itself as a marriage biodata, with the name in English and Bangla", async () => {
     const { page, errors } = await open(1440);
     await expect(page.locator("h1").innerText()).resolves.toContain("Anisul Islam");
+    await expect(page.title()).resolves.toContain("Marriage Biodata");
     const text = (await page.locator("body").textContent()) ?? "";
-    expect(text).toContain("Marriage Biodata");
-    expect(text).toContain("বিবাহ বায়োডাটা");
     expect(text).toContain("আনিসুল ইসলাম");
     expect(errors).toEqual([]);
     await page.close();

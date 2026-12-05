@@ -38,4 +38,11 @@ export const notoBengali = localFont({
   preload: false,
 });
 
-export const fontVariables = [cormorant, instrument, tiroBangla, notoBengali].map((f) => f.variable).join(" ");
+/** Handwritten signature face, used only for the logo wordmark. */
+export const signature = localFont({
+  src: "../fonts/mrs-saint-delafield-latin-400-normal.woff2",
+  variable: "--font-signature",
+  display: "swap",
+});
+
+export const fontVariables = [cormorant, instrument, tiroBangla, notoBengali, signature].map((f) => f.variable).join(" ");

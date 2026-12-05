@@ -60,23 +60,6 @@ export function Hero({ identity, keyFacts, firstSectionId, pdfFileName }: HeroPr
       </m.div>
 
       <div className="mx-auto flex min-h-[100svh] max-w-[88rem] flex-col px-5 pt-24 pb-14 sm:px-8 sm:pt-28 lg:px-12 lg:pt-28 lg:pb-12">
-        {/* Masthead: names the document before anything else. */}
-        <m.div
-          {...fadeUp(0.1)}
-          className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line-strong pb-3"
-        >
-          <p className="flex items-baseline gap-3">
-            <span className="eyebrow text-ink">Marriage Biodata</span>
-            <span aria-hidden className="text-bronze">
-              ·
-            </span>
-            <span lang="bn" className="font-bangla text-[0.9375rem] text-olive">
-              বিবাহ বায়োডাটা
-            </span>
-          </p>
-          <p className="eyebrow hidden text-ink-muted sm:block">{identity.location}</p>
-        </m.div>
-
         <div className="flex flex-1 flex-col items-center justify-center py-12 text-center lg:py-8">
           <h1 className="font-display leading-[0.9] font-light tracking-[-0.025em] text-ink">
             <span className="sr-only">{identity.name.en}</span>

@@ -92,7 +92,7 @@ export interface Biodata {
     readonly name: Required<BilingualText>;
     /** Short form used in compact places such as the header. */
     readonly shortName: string;
-    /** Single Bangla letter used for the monogram. */
+    /** Single Bangla letter, used large and faint as a background watermark. */
     readonly monogram: string;
     readonly profession: string;
     readonly location: string;

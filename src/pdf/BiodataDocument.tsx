@@ -386,7 +386,7 @@ function ContactItem({ c }: { c: ContactView }) {
   );
 }
 
-function Closing({ section, c, view }: { section: VisibleSection; c: SectionContent["contact"]; view: BiodataView }) {
+function Closing({ section, c }: { section: VisibleSection; c: SectionContent["contact"] }) {
   return (
     <section className="section closing keep" id={section.id}>
       <SectionHead section={section} />
@@ -401,15 +401,7 @@ function Closing({ section, c, view }: { section: VisibleSection; c: SectionCont
         <p className="fallback-note">{c.fallbackNote}</p>
       )}
       <div className="signoff">
-        <KanthaRule color={BRONZE} style={{ width: "62mm", margin: "0 auto", opacity: 0.8 }} />
-        <Monogram
-          letter={view.identity.monogram}
-          size={34}
-          color={FOREST}
-          accent={BRONZE}
-          fontFamily="TiroBangla"
-          style={{ margin: "4mm auto 2.5mm", display: "block" }}
-        />
+        <KanthaRule color={BRONZE} style={{ width: "62mm", margin: "0 auto 5mm", opacity: 0.8 }} />
         <p className="signoff-text">{c.signOff}</p>
       </div>
     </section>
@@ -532,7 +524,7 @@ export function BiodataDocument(props: DocumentProps) {
       <main className="body">
         {view.sections.map((s) =>
           s.id === "contact" ? (
-            <Closing key={s.id} section={s} c={view.content.contact} view={view} />
+            <Closing key={s.id} section={s} c={view.content.contact} />
           ) : (
             <section key={s.id} className="section" id={s.id}>
               <SectionHead section={s} />

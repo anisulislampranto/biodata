@@ -4,20 +4,19 @@ import { AnimatePresence, m } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { VisibleSection } from "@/lib/biodata-view";
-import { Monogram } from "@/components/shared/Monogram";
 import { DownloadButton } from "./DownloadButton";
+import { Logo } from "./Logo";
 import { useActiveSection, useScrolledPast } from "./useActiveSection";
 
 interface SiteHeaderProps {
   name: string;
-  monogram: string;
   sections: readonly VisibleSection[];
   pdfFileName: string;
 }
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export function SiteHeader({ name, monogram, sections, pdfFileName }: SiteHeaderProps) {
+export function SiteHeader({ name, sections, pdfFileName }: SiteHeaderProps) {
   const ids = useMemo(() => sections.map((s) => s.id), [sections]);
   const active = useActiveSection(ids);
   const scrolled = useScrolledPast(24);
@@ -56,9 +55,8 @@ export function SiteHeader({ name, monogram, sections, pdfFileName }: SiteHeader
         }`}
       >
         <div className="mx-auto flex h-16 max-w-[88rem] items-center justify-between gap-6 px-5 sm:px-8 lg:h-[4.5rem] lg:px-12">
-          <a href="#top" className="flex items-center gap-3 text-ink" aria-label={`${name}: back to top`}>
-            <Monogram letter={monogram} size={34} accent="var(--color-bronze)" switchable />
-            <span className="font-display text-[1.25rem] leading-none tracking-[0.01em]">{name}</span>
+          <a href="#top" className="flex items-center text-ink" aria-label={`${name}: back to top`}>
+            <Logo name={name} />
           </a>
 
           <nav aria-label="Biodata sections" className="hidden xl:block">
@@ -119,7 +117,6 @@ export function SiteHeader({ name, monogram, sections, pdfFileName }: SiteHeader
             onClose={close}
             onNavigate={navigate}
             name={name}
-            monogram={monogram}
             pdfFileName={pdfFileName}
           />
         )}
@@ -134,7 +131,6 @@ function MobileMenu({
   onClose,
   onNavigate,
   name,
-  monogram,
   pdfFileName,
 }: {
   sections: readonly VisibleSection[];
@@ -142,7 +138,6 @@ function MobileMenu({
   onClose: () => void;
   onNavigate: (id: string) => void;
   name: string;
-  monogram: string;
   pdfFileName: string;
 }) {
   const panel = useRef<HTMLDivElement>(null);
@@ -188,16 +183,7 @@ function MobileMenu({
       className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-forest text-paper"
     >
       <div className="flex h-16 shrink-0 items-center justify-between px-5 sm:px-8">
-        <span className="flex items-center gap-3">
-          <Monogram
-            letter={monogram}
-            size={34}
-            accent="var(--color-champagne)"
-            solidInk="var(--color-forest)"
-            switchable
-          />
-          <span className="font-display text-[1.25rem] leading-none">{name}</span>
-        </span>
+        <Logo name={name} tone="light" />
         <button type="button" onClick={onClose} className="eyebrow flex h-11 items-center gap-2.5 px-1 text-champagne">
           Close
           <X className="size-5" strokeWidth={1.25} aria-hidden />

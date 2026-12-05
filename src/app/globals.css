@@ -207,16 +207,3 @@ html[data-theme="modern"] h1,
 html[data-theme="modern"] h2 {
   letter-spacing: -0.04em;
 }
-
-/* Monogram frames: one is shown, chosen by html[data-mono]; "ring" by default. */
-html:not([data-mono]) [data-mono-frame]:not([data-mono-frame="ring"]),
-html[data-mono] [data-mono-frame] {
-  display: none;
-}
-html[data-mono="ring"] [data-mono-frame="ring"],
-html[data-mono="arch"] [data-mono-frame="arch"],
-html[data-mono="seal"] [data-mono-frame="seal"],
-html[data-mono="kantha"] [data-mono-frame="kantha"],
-html[data-mono="solid"] [data-mono-frame="solid"] {
-  display: inline;
-}

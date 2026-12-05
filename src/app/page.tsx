@@ -56,7 +56,6 @@ export default function BiodataPage() {
     <MotionProvider>
       <SiteHeader
         name={identity.name.en}
-        monogram={identity.monogram}
         sections={sections}
         pdfFileName={siteConfig.pdfFileName}
       />
