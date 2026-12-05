@@ -129,6 +129,15 @@ export interface Biodata {
     readonly introduction: Field;
     readonly details: readonly DetailItem[];
   };
+  /** An open letter to a future spouse, shown before the contact section. */
+  readonly letter?: {
+    /** e.g. "To my future wife," */
+    readonly salutation: Field;
+    readonly paragraphs: Field<readonly string[]>;
+    /** e.g. "With sincerity and hope," */
+    readonly closing: Field;
+    readonly signature: Field;
+  };
   readonly contact: {
     readonly message: string;
     readonly contacts: readonly ContactEntry[];
@@ -138,7 +147,8 @@ export interface Biodata {
   };
 }
 
-export type SectionId = "personal" | "family" | "education" | "profession" | "lifestyle" | "preferences" | "contact";
+export type SectionId =
+  "personal" | "family" | "education" | "profession" | "lifestyle" | "preferences" | "letter" | "contact";
 
 export interface SectionMeta {
   readonly id: SectionId;

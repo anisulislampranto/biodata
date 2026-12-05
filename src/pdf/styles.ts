@@ -545,6 +545,43 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
       padding: 0 1.5mm;
     }
 
+    .letter {
+      /* One sheet: the letter is never split across pages. */
+      break-inside: avoid;
+      padding: 7mm 9mm 8mm;
+      background: #faf6ec;
+      border: 0.5pt solid var(--line);
+    }
+    .letter-salutation {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 14pt;
+      color: var(--ink);
+      margin-bottom: 4mm;
+    }
+    .letter-paragraph {
+      font-family: var(--serif);
+      font-size: 12pt;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      margin-bottom: 3mm;
+      orphans: 3;
+      widows: 3;
+    }
+    .letter-closing {
+      margin-top: 6mm;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 12pt;
+      color: var(--muted);
+      break-after: avoid;
+    }
+    .letter-signature {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 20pt;
+      color: var(--forest);
+    }
     .values {
       list-style: none;
       counter-reset: value;

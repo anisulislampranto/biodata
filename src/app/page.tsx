@@ -15,6 +15,7 @@ import { EducationSection } from "@/components/sections/EducationSection";
 import { ProfessionSection } from "@/components/sections/ProfessionSection";
 import { LifestyleSection } from "@/components/sections/LifestyleSection";
 import { PreferencesSection } from "@/components/sections/PreferencesSection";
+import { LetterSection } from "@/components/sections/LetterSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 
 type Renderer = (section: VisibleSection, view: BiodataView) => ReactNode;
@@ -35,6 +36,7 @@ const renderers: Record<SectionId, Renderer> = {
   profession: (s, v) => <ProfessionSection section={s} content={v.content.profession} />,
   lifestyle: (s, v) => <LifestyleSection section={s} content={v.content.lifestyle} />,
   preferences: (s, v) => <PreferencesSection section={s} content={v.content.preferences} />,
+  letter: (s, v) => <LetterSection section={s} content={v.content.letter} />,
   contact: (s, v) => (
     <ContactSection
       section={s}

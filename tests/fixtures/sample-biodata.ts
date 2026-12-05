@@ -97,6 +97,12 @@ export const sampleBiodata: Biodata = {
       { label: "Expectations", labelBn: "প্রত্যাশা", value: "Sample expectations" },
     ],
   },
+  letter: {
+    salutation: "To the sample reader,",
+    paragraphs: ["A sample paragraph for layout testing.", "A second sample paragraph."],
+    closing: "With regards,",
+    signature: "Sample",
+  },
   contact: {
     ...biodata.contact,
     contacts: [

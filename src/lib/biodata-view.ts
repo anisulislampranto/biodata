@@ -100,6 +100,12 @@ export interface SectionContent {
     rows: RowView[];
   };
   preferences: { introduction: Slot | null; rows: RowView[] };
+  letter: {
+    salutation: Slot | null;
+    paragraphs: Slot<readonly string[]> | null;
+    closing: Slot | null;
+    signature: Slot | null;
+  };
   contact: { message: string; signOff: string; fallbackNote: string; contacts: ContactView[] };
 }
 
@@ -190,6 +196,8 @@ function hasContent(id: SectionId, c: SectionContent): boolean {
     }
     case "preferences":
       return Boolean(c.preferences.introduction) || c.preferences.rows.length > 0;
+    case "letter":
+      return Boolean(c.letter.paragraphs);
     case "contact":
       // Always present: it carries the closing message and the download.
       return true;
@@ -246,6 +254,12 @@ export function buildBiodataView(data: Biodata, { draft }: { draft: boolean }): 
     preferences: {
       introduction: resolve(data.preferences.introduction, draft),
       rows: rows(data.preferences.details, draft),
+    },
+    letter: {
+      salutation: resolve(data.letter?.salutation, draft),
+      paragraphs: resolve(data.letter?.paragraphs, draft),
+      closing: resolve(data.letter?.closing, draft),
+      signature: resolve(data.letter?.signature, draft),
     },
     contact: {
       message: data.contact.message,

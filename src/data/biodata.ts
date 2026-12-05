@@ -238,6 +238,20 @@ export const biodata: Biodata = {
     ],
   },
 
+  // An open letter, shown just before Contact. A first draft: rewrite freely in
+  // your own words.
+  letter: {
+    salutation: "To my future wife,",
+    paragraphs: [
+      "I don't know your name yet, or where you are as you read this. But if this biodata has found its way to you, perhaps Allah has written something for us, and I wanted you to hear a few words from me, not only facts about me.",
+      "I am not looking for perfection, because I am far from perfect myself. I am looking for someone honest and sincere, someone I can be completely myself with, and who feels she can be herself with me. I hope we can build a calm, peaceful home together: one where we talk openly, respect each other, and never let small things grow into unnecessary drama.",
+      "I am still learning, in my faith and in life. I would love for us to grow together, to remind each other of Allah, to support each other's dreams, and to care for each other's families as our own.",
+      "And I hope that along the way there will be room for simple joys: travelling to new places, quiet walks on full-moon nights, and long conversations about the universe and everything in it.",
+    ],
+    closing: "With sincerity and hope,",
+    signature: "Anisul",
+  },
+
   contact: {
     message:
       "Thank you for taking the time to read this biodata. If you feel there may be a good match between our families, we would be glad to hear from you and to answer any questions you may have.",

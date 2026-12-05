@@ -75,6 +75,12 @@ describe("published view of the real biodata", () => {
     expect(mixed.content.family.siblingsHeading.en).toBe("Brothers & Sisters");
   });
 
+  it("shows the letter, and hides it when there is no body", () => {
+    expect(view.sections.map((s) => s.id)).toContain("letter");
+    const none = buildBiodataView({ ...biodata, letter: undefined }, { draft: false });
+    expect(none.sections.map((s) => s.id)).not.toContain("letter");
+  });
+
   it("shows relative groups and drops empty ones", () => {
     expect(view.content.family.relatives.map((g) => g.title)).toEqual(["Paternal grandparents", "Paternal uncles"]);
     expect(view.content.family.relatives[1].members).toHaveLength(3);
@@ -131,6 +137,7 @@ describe("fully populated biodata", () => {
       "education",
       "profession",
       "lifestyle",
+      "letter",
       "contact",
     ]);
   });

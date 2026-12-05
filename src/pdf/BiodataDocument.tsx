@@ -256,6 +256,38 @@ function Education({ c }: { c: SectionContent["education"] }) {
   );
 }
 
+function Letter({ c }: { c: SectionContent["letter"] }) {
+  return (
+    <div className="letter">
+      {c.salutation && (
+        <p className="letter-salutation">
+          <T slot={c.salutation} />
+        </p>
+      )}
+      <List
+        slot={c.paragraphs}
+        render={(xs) =>
+          xs.map((x) => (
+            <p key={x} className="letter-paragraph">
+              {x}
+            </p>
+          ))
+        }
+      />
+      {c.closing && (
+        <p className="letter-closing">
+          <T slot={c.closing} />
+        </p>
+      )}
+      {c.signature && (
+        <p className="letter-signature">
+          <T slot={c.signature} />
+        </p>
+      )}
+    </div>
+  );
+}
+
 function Lifestyle({ c }: { c: SectionContent["lifestyle"] }) {
   return (
     <>
@@ -395,6 +427,7 @@ const BODY: Record<Exclude<SectionId, "contact">, (v: BiodataView) => ReactNode>
     </>
   ),
   lifestyle: (v) => <Lifestyle c={v.content.lifestyle} />,
+  letter: (v) => <Letter c={v.content.letter} />,
   preferences: (v) => (
     <>
       <Lead slot={v.content.preferences.introduction} italic />

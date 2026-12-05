@@ -13,6 +13,12 @@ export const SECTIONS: readonly SectionMeta[] = [
   { id: "lifestyle", title: "Interests & Values", titleBn: "আগ্রহ ও মূল্যবোধ", navLabel: "Interests" },
   // Partner Preferences is turned off. To show it again, restore:
   // { id: "preferences", title: "Partner Preferences", titleBn: "জীবনসঙ্গীর প্রত্যাশা", navLabel: "Preferences" },
+  {
+    id: "letter",
+    title: "A Letter to My Future Wife",
+    titleBn: "ভবিষ্যৎ জীবনসঙ্গিনীর প্রতি",
+    navLabel: "Letter",
+  },
   { id: "contact", title: "Contact", titleBn: "যোগাযোগ", navLabel: "Contact" },
 ] as const satisfies readonly SectionMeta[];
 
