@@ -76,8 +76,8 @@ describe("published view of the real biodata", () => {
   });
 
   it("shows relative groups and drops empty ones", () => {
-    expect(view.content.family.relatives.map((g) => g.title)).toEqual(["Paternal uncles"]);
-    expect(view.content.family.relatives[0].members).toHaveLength(3);
+    expect(view.content.family.relatives.map((g) => g.title)).toEqual(["Paternal grandparents", "Paternal uncles"]);
+    expect(view.content.family.relatives[1].members).toHaveLength(3);
     const empty = buildBiodataView(
       {
         ...biodata,

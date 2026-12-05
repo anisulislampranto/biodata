@@ -97,6 +97,13 @@ export const biodata: Biodata = {
     // Other relatives, each group shown with its own heading.
     relatives: [
       {
+        title: { en: "Paternal grandparents", bn: "দাদা-দাদি" },
+        members: [
+          { relation: { en: "Grandfather", bn: "দাদা" }, name: "Late Mofiz Uddin Bepari" },
+          { relation: { en: "Grandmother", bn: "দাদি" }, name: "Late Rabeya Khatun" },
+        ],
+      },
+      {
         title: { en: "Paternal uncles", bn: "চাচা" },
         note: "My father is the youngest of four brothers.",
         members: [
@@ -112,7 +119,7 @@ export const biodata: Biodata = {
           },
           {
             relation: { en: "Third uncle", bn: "সেজো চাচা" },
-            name: "Shirajul Islam",
+            name: "Saiful Islam",
             occupation: "Expatriate",
           },
         ],
