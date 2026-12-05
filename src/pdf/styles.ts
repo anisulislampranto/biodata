@@ -19,7 +19,7 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
       --ivory: #f3ede1;
       --ink: #1c1b18;
       --ink-soft: #46433c;
-      --muted: #736c5f;
+      --muted: #625b4f;
       --forest: #26332a;
       --olive: #5c6646;
       --bronze: #9a7646;
@@ -41,7 +41,7 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
       @top-left {
         content: "MARRIAGE BIODATA";
         font-family: "Instrument", sans-serif;
-        font-size: 6.5pt;
+        font-size: 7.5pt;
         letter-spacing: 0.24em;
         color: #736c5f;
         vertical-align: bottom;
@@ -50,7 +50,7 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
       @top-right {
         content: "বিবাহ বায়োডাটা";
         font-family: "TiroBangla", serif;
-        font-size: 8.5pt;
+        font-size: 9.5pt;
         color: #5c6646;
         vertical-align: bottom;
         padding-bottom: 5mm;
@@ -59,7 +59,7 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
         content: ${cssString(runningName)};
         font-family: "Cormorant", serif;
         font-style: italic;
-        font-size: 10pt;
+        font-size: 11pt;
         color: #46433c;
         vertical-align: top;
         padding-top: 5mm;
@@ -67,7 +67,7 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
       @bottom-right {
         content: counter(page, decimal-leading-zero) "  /  " counter(pages, decimal-leading-zero);
         font-family: "Instrument", sans-serif;
-        font-size: 7pt;
+        font-size: 8pt;
         letter-spacing: 0.14em;
         color: #9a7646;
         vertical-align: top;
@@ -108,7 +108,7 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
       background: var(--paper);
       color: var(--ink);
       font-family: var(--sans);
-      font-size: 9.5pt;
+      font-size: 11pt;
       line-height: 1.5;
       font-kerning: normal;
       text-rendering: geometricPrecision;
@@ -122,7 +122,7 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
 
     .eyebrow {
       font-family: var(--sans);
-      font-size: 7pt;
+      font-size: 8pt;
       font-weight: 500;
       letter-spacing: 0.24em;
       text-transform: uppercase;
@@ -143,7 +143,7 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
       border: 0.6pt dashed var(--bronze);
       padding: 0.3mm 1.6mm;
       font-family: var(--sans);
-      font-size: 7.5pt;
+      font-size: 8.5pt;
       font-style: normal;
       color: var(--bronze);
       letter-spacing: 0;
@@ -187,11 +187,11 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
     }
     .cover-masthead .eyebrow {
       color: var(--ink);
-      font-size: 7.5pt;
+      font-size: 8.5pt;
       letter-spacing: 0.34em;
     }
     .cover-masthead-bn {
-      font-size: 11pt;
+      font-size: 12pt;
       color: var(--olive);
       line-height: 1.3;
     }
@@ -268,7 +268,7 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
       max-width: 128mm;
       font-family: var(--serif);
       font-style: italic;
-      font-size: 12.5pt;
+      font-size: 14pt;
       line-height: 1.5;
       color: var(--ink-soft);
     }
@@ -288,7 +288,7 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
       border-left: 0.5pt solid var(--line);
     }
     .cover-facts dt {
-      font-size: 6pt;
+      font-size: 7.5pt;
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--muted);
@@ -297,7 +297,7 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
       margin-top: 1.2mm;
       font-family: var(--serif);
       font-variant-numeric: lining-nums;
-      font-size: 11.5pt;
+      font-size: 13pt;
       line-height: 1.2;
       color: var(--ink);
     }
@@ -306,7 +306,7 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
       margin-top: 5mm;
       font-family: var(--serif);
       font-style: italic;
-      font-size: 9.5pt;
+      font-size: 10.5pt;
       color: var(--muted);
     }
 
@@ -346,7 +346,7 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
     }
     .section-title-bn {
       margin-left: auto;
-      font-size: 10.5pt;
+      font-size: 12pt;
       color: var(--olive);
     }
 
@@ -356,7 +356,7 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
       orphans: 3;
       widows: 3;
       font-family: var(--serif);
-      font-size: 13pt;
+      font-size: 14.5pt;
       line-height: 1.5;
       color: var(--ink-soft);
       margin-bottom: 5mm;
@@ -368,7 +368,7 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
       align-items: baseline;
       margin-bottom: 2.4mm;
       font-family: var(--sans);
-      font-size: 6.8pt;
+      font-size: 8pt;
       font-weight: 600;
       letter-spacing: 0.24em;
       text-transform: uppercase;
@@ -376,7 +376,7 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
       break-after: avoid;
     }
     .subhead [lang="bn"] {
-      font-size: 8.5pt;
+      font-size: 10pt;
       font-weight: 400;
       letter-spacing: 0;
       text-transform: none;
@@ -416,7 +416,7 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
     }
     .rows .label {
       display: block;
-      font-size: 6.6pt;
+      font-size: 7.8pt;
       font-weight: 500;
       letter-spacing: 0.2em;
       text-transform: uppercase;
@@ -426,14 +426,14 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
     .rows .label-bn {
       display: block;
       margin-top: 0.4mm;
-      font-size: 7.8pt;
+      font-size: 9.5pt;
       line-height: 1.3;
       color: var(--muted);
     }
     .rows td {
       font-family: var(--serif);
       font-variant-numeric: lining-nums;
-      font-size: 12.5pt;
+      font-size: 14pt;
       line-height: 1.3;
       color: var(--ink);
     }
@@ -441,7 +441,7 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
       display: block;
       margin-top: 0.6mm;
       font-family: var(--bangla);
-      font-size: 10.5pt;
+      font-size: 12pt;
       color: var(--ink-soft);
     }
 
@@ -458,14 +458,14 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
       padding-top: 2.6mm;
     }
     .person-relation {
-      font-size: 6.6pt;
+      font-size: 7.8pt;
       font-weight: 500;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--muted);
     }
     .person-relation [lang="bn"] {
-      font-size: 8pt;
+      font-size: 9.5pt;
       letter-spacing: 0;
       text-transform: none;
       color: var(--olive);
@@ -473,18 +473,18 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
     .person-name {
       margin-top: 1.4mm;
       font-family: var(--serif);
-      font-size: 15pt;
+      font-size: 16.5pt;
       line-height: 1.2;
     }
     .person-detail {
       margin-top: 0.8mm;
-      font-size: 9pt;
+      font-size: 11pt;
       color: var(--ink-soft);
     }
     .person-note {
       font-family: var(--serif);
       font-style: italic;
-      font-size: 10.5pt;
+      font-size: 12pt;
       color: var(--muted);
     }
 
@@ -498,25 +498,25 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
       color: var(--bronze);
     }
     .edu-title {
-      font-size: 14pt;
+      font-size: 15.5pt;
       line-height: 1.2;
     }
     .edu-subject {
       font-style: italic;
-      font-size: 11.5pt;
+      font-size: 13pt;
       color: var(--ink-soft);
     }
     .edu-institution {
       margin-top: 0.8mm;
       font-family: var(--sans);
-      font-size: 6.8pt;
+      font-size: 8pt;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--muted);
     }
     .edu-result {
       font-family: var(--sans);
-      font-size: 8.5pt;
+      font-size: 10.5pt;
       color: var(--ink-soft);
     }
 
@@ -528,13 +528,13 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
       padding: 2mm 0;
       border-bottom: 0.5pt solid var(--line);
       font-family: var(--serif);
-      font-size: 12pt;
+      font-size: 13.5pt;
     }
 
     .interests {
       font-family: var(--serif);
       font-style: italic;
-      font-size: 15pt;
+      font-size: 16pt;
       line-height: 1.5;
     }
     .interests .dot {
@@ -555,13 +555,13 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
     .letter-salutation {
       font-family: var(--serif);
       font-style: italic;
-      font-size: 14pt;
+      font-size: 15pt;
       color: var(--ink);
       margin-bottom: 4mm;
     }
     .letter-paragraph {
       font-family: var(--serif);
-      font-size: 12pt;
+      font-size: 13.5pt;
       line-height: 1.55;
       color: var(--ink-soft);
       margin-bottom: 3mm;
@@ -572,7 +572,7 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
       margin-top: 6mm;
       font-family: var(--serif);
       font-style: italic;
-      font-size: 12pt;
+      font-size: 13.5pt;
       color: var(--muted);
       break-after: avoid;
     }
@@ -594,7 +594,7 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
       padding: 2mm 0;
       border-bottom: 0.5pt solid var(--line);
       font-family: var(--serif);
-      font-size: 12pt;
+      font-size: 13.5pt;
       break-inside: avoid;
     }
     .values li::before {
@@ -612,7 +612,7 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
     }
     .closing-message {
       font-family: var(--serif);
-      font-size: 12.5pt;
+      font-size: 14pt;
       line-height: 1.45;
       color: var(--ink-soft);
       max-width: 160mm;
@@ -628,7 +628,7 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
       margin: -1mm 0 3mm;
       font-family: var(--serif);
       font-style: italic;
-      font-size: 11pt;
+      font-size: 12.5pt;
       color: var(--muted);
     }
     .contacts {
@@ -641,7 +641,7 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
       margin-top: 1.6mm;
       font-family: var(--serif);
       font-variant-numeric: lining-nums;
-      font-size: 12pt;
+      font-size: 13.5pt;
     }
     .contact-line a.contact-action {
       display: inline-flex;
@@ -662,7 +662,7 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
       padding-top: 3mm;
       border-top: 0.5pt solid var(--line);
       max-width: 120mm;
-      font-size: 9pt;
+      font-size: 10.5pt;
       color: var(--muted);
     }
     .signoff {
@@ -673,8 +673,23 @@ export function printStyles({ runningName }: PrintStyleOptions): string {
     .signoff-text {
       font-family: var(--serif);
       font-style: italic;
-      font-size: 14pt;
+      font-size: 15pt;
       color: var(--ink);
+    }
+
+    /* Reading text: Cormorant's regular weight is hairline-thin once a page
+       is shrunk onto a phone screen, so body copy is set a step heavier. */
+    .cover-intro,
+    .lead,
+    .rows td,
+    .person-note,
+    .plain-list li,
+    .interests,
+    .values li,
+    .closing-message,
+    .contact-line,
+    .group-note {
+      font-weight: 500;
     }
   `;
 }
