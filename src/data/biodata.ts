@@ -189,7 +189,7 @@ export const biodata: Biodata = {
 
   lifestyle: {
     about:
-      "I would describe myself as an ambivert: I enjoy good company, and I also value quiet time. I prefer a few genuine connections to many surface-level ones, and authenticity is something I try to live by. I believe a person can only truly love others once they have learned to respect and love themselves. I value a calm, sincere life without unnecessary drama, and I look for honesty, purity of heart and sincerity in every relationship. I tend to follow my heart more than my head, and whatever I do, I do sincerely. I am endlessly curious about the universe, from how our planet works to the far reaches of space, and I love getting lost in science-fiction worlds.",
+      "I would describe myself as an ambivert: I enjoy good company, and I also value quiet time. I prefer a few genuine connections to many surface-level ones. I tend to follow my heart more than my head, and whatever I do, I do sincerely.",
     interests: [
       "Travelling",
       "Football",
@@ -198,15 +198,14 @@ export const biodata: Biodata = {
       "Time with friends",
       "Walks on full-moon nights",
       "Enjoying natural beauty",
-      "Space and the universe",
-      "Cosmology",
+      "Space and cosmology",
       "Our planet Earth",
       "Science-fiction worlds",
     ],
     values: [
       "Authenticity: being genuine rather than putting on a show",
-      "Honesty and sincerity in relationships",
-      "Self-respect and respect for others",
+      "Honesty, sincerity and purity of heart in every relationship",
+      "Self-respect: I believe we can only truly love others once we have learned to respect and love ourselves",
       "A calm, peaceful home without unnecessary drama",
     ],
     details: [
